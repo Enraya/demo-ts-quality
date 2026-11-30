@@ -1,6 +1,6 @@
 # Récapitulatif : outillage qualité TypeScript
 
-Mise en place du 30/11/2026. Dépôt : https://github.com/Enraya/demo-ts-quality (privé)
+Mise en place du 30/11/2026. Dépôt : https://github.com/Enraya/demo-ts-quality (public)
 
 ## 1. Besoin
 
@@ -82,7 +82,7 @@ Commande utile : `npm run commit` lance l'assistant Commitizen.
 ## 5. Mise en ligne sur GitHub
 
 1. Commits attribués au compte GitHub `Enraya` (adresse noreply).
-2. Création du dépôt privé `Enraya/demo-ts-quality`.
+2. Création du dépôt `Enraya/demo-ts-quality`, d'abord privé (voir étape 13).
 3. Push de `main` et `develop`.
 4. Branche `feature/test-tva-nulle` (un test de plus : TVA à taux nul), puis PR #1 vers `develop`.
 5. Commit vide `ci: relance les workflows` pour relancer la CI.
@@ -94,6 +94,15 @@ Commande utile : `npm run commit` lance l'assistant Commitizen.
    le job ne pouvait plus lire un dépôt privé.
 8. Correctif `contents: read` sur `bugfix/permissions-checkout-pr`, PR #3 vers `develop` : 5 checks au vert, fusionnée (merge commit).
 9. PR #1 et #2 mises à jour depuis `develop` : 5 checks au vert sur chacune.
+10. Fusion des PR #1, #2 et #3 dans `develop` (merge commits) ; CI au vert sur `develop` après chaque fusion.
+11. Réglages du dépôt : `develop` branche par défaut, suppression des branches après fusion,
+    GitHub Actions autorisé à créer des pull requests.
+12. Protection des branches refusée : sur l'offre gratuite, elle n'existe que pour les dépôts publics (sinon GitHub Pro).
+13. Vérification de l'historique (uniquement des e-mails noreply, aucun secret), puis passage du dépôt en **public**.
+14. Ruleset « Gitflow : main et develop protégées » sur `main` et `develop` : PR obligatoire (sans relecteur imposé),
+    5 checks requis, push forcé et suppression interdits. L'administrateur peut déroger via une PR seulement
+    (utile pour la PR de release-please, sur laquelle la CI ne tourne pas sans `RELEASE_TOKEN`).
+15. Cette correction du récapitulatif passe elle-même par une PR, premier test de la protection.
 
 **Résultat :** CI complète et fonctionnelle. Commentaire de couverture posté sur les PR (100 %, seuil 80 %),
 rapport HTML disponible en artefact `coverage-report`.
@@ -103,12 +112,8 @@ dès qu'on écrit un bloc `permissions`, il faut y lister tout ce dont les jobs 
 
 ## 6. Reste à faire
 
-1. Fusionner les PR #1 et #2 dans `develop`.
-2. Configurer le dépôt (détail dans le README) :
-   - `develop` comme branche par défaut ;
-   - protection de `main` et `develop` avec les checks obligatoires ;
-   - autoriser GitHub Actions à créer des pull requests (release-please, back-merge) ;
-   - optionnel : secret `RELEASE_TOKEN` pour que la CI tourne aussi sur les PR créées par les workflows.
+1. Optionnel : secret `RELEASE_TOKEN` (PAT limité au dépôt) pour que la CI tourne aussi sur les PR créées par les workflows.
+2. Première release : branche `release/*` depuis `develop`, PR vers `main`, puis PR de release-please.
 3. Dérouler `DEMO.md` devant l'équipe.
 
 ## 7. Reproduire sur un poste
