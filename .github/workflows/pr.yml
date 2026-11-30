@@ -6,6 +6,7 @@ on:
     branches: [main, develop]
 
 permissions:
+  contents: read # nécessaire au checkout sur un dépôt privé
   pull-requests: read
 
 jobs:
