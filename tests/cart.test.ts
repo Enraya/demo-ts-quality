@@ -71,6 +71,10 @@ describe('computeTotal', () => {
   it('accepte un autre taux de TVA', () => {
     expect(computeTotal(cart, undefined, 0.055).vat).toBe(439);
   });
+
+  it('ne facture aucune TVA avec un taux nul', () => {
+    expect(computeTotal(cart, undefined, 0)).toMatchObject({ vat: 0, total: 7987 });
+  });
 });
 
 describe('formatEuros', () => {
