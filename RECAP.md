@@ -90,8 +90,8 @@ Commande utile : `npm run commit` lance l'assistant Commitizen.
 6. Aucun workflow ne démarrait : GitHub demandait d'**activer Actions** sur l'onglet Actions du dépôt (action manuelle du propriétaire).
    Une fois activé, les PR #1 et #2 ont été fermées puis rouvertes pour déclencher la CI.
 7. Premier passage : 4 checks sur 5 au vert. **Règles Gitflow** échouait au checkout (`Repository not found`) :
-   `pr.yml` ne déclarait que `pull-requests: read`. Or déclarer une permission met toutes les autres à « aucune »,
-   donc le job ne pouvait plus lire un dépôt privé.
+   `pr.yml` ne déclarait que `pull-requests: read`. Déclarer une permission met toutes les autres à « aucune » :
+   le job ne pouvait plus lire un dépôt privé.
 8. Correctif `contents: read` sur `bugfix/permissions-checkout-pr`, PR #3 vers `develop` : 5 checks au vert, fusionnée (merge commit).
 9. PR #1 et #2 mises à jour depuis `develop` : 5 checks au vert sur chacune.
 
