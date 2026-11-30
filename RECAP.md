@@ -87,13 +87,23 @@ Commande utile : `npm run commit` lance l'assistant Commitizen.
 4. Branche `feature/test-tva-nulle` (un test de plus : TVA à taux nul), puis PR #1 vers `develop`.
 5. Commit vide `ci: relance les workflows` pour relancer la CI.
 
-**État à 11h06 (UTC) :** aucune exécution GitHub Actions n'a démarré, alors qu'Actions est activé et que les trois workflows sont reconnus.
-Le statut public de GitHub Actions est normal. Piste principale : un blocage côté compte (minutes Actions des dépôts privés, facturation),
-à vérifier dans **Settings > Billing and plans**.
+6. Aucun workflow ne démarrait : GitHub demandait d'**activer Actions** sur l'onglet Actions du dépôt (action manuelle du propriétaire).
+   Une fois activé, les PR #1 et #2 ont été fermées puis rouvertes pour déclencher la CI.
+7. Premier passage : 4 checks sur 5 au vert. **Règles Gitflow** échouait au checkout (`Repository not found`) :
+   `pr.yml` ne déclarait que `pull-requests: read`. Or déclarer une permission met toutes les autres à « aucune »,
+   donc le job ne pouvait plus lire un dépôt privé.
+8. Correctif `contents: read` sur `bugfix/permissions-checkout-pr`, PR #3 vers `develop` : 5 checks au vert, fusionnée (merge commit).
+9. PR #1 et #2 mises à jour depuis `develop` : 5 checks au vert sur chacune.
+
+**Résultat :** CI complète et fonctionnelle. Commentaire de couverture posté sur les PR (100 %, seuil 80 %),
+rapport HTML disponible en artefact `coverage-report`.
+
+**À retenir :** sur un nouveau dépôt, vérifier que l'onglet Actions ne demande pas d'activation. Dans un workflow,
+dès qu'on écrit un bloc `permissions`, il faut y lister tout ce dont les jobs ont besoin, `contents: read` compris.
 
 ## 6. Reste à faire
 
-1. Comprendre pourquoi la CI ne démarre pas, puis valider PR #1 (tous les checks au vert, commentaire de couverture).
+1. Fusionner les PR #1 et #2 dans `develop`.
 2. Configurer le dépôt (détail dans le README) :
    - `develop` comme branche par défaut ;
    - protection de `main` et `develop` avec les checks obligatoires ;
