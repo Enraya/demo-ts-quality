@@ -1,0 +1,6 @@
+dist
+coverage
+package-lock.json
+# Généré par release-please
+CHANGELOG.md
+.release-please-manifest.json

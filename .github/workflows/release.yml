@@ -1,0 +1,41 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  release-please:
+    name: Version et CHANGELOG
+    runs-on: ubuntu-latest
+    outputs:
+      release_created: ${{ steps.release.outputs.release_created }}
+      tag_name: ${{ steps.release.outputs.tag_name }}
+    steps:
+      # Ouvre (ou met à jour) une PR de release ; quand elle est fusionnée : tag + GitHub Release
+      - id: release
+        uses: googleapis/release-please-action@v5
+        with:
+          # RELEASE_TOKEN (PAT) optionnel : sans lui, la CI ne se lance pas sur les PR créées par le bot
+          token: ${{ secrets.RELEASE_TOKEN || secrets.GITHUB_TOKEN }}
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
+
+  back-merge:
+    name: Back-merge main → develop
+    needs: release-please
+    if: needs.release-please.outputs.release_created == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ secrets.RELEASE_TOKEN || secrets.GITHUB_TOKEN }}
+          TAG: ${{ needs.release-please.outputs.tag_name }}
+        run: |
+          gh pr create --repo "$GITHUB_REPOSITORY" --base develop --head main \
+            --title "chore: back-merge $TAG dans develop" \
+            --body "Report de la release $TAG (version et CHANGELOG) sur develop." \
+          || echo "PR de back-merge déjà ouverte ou rien à reporter"
